@@ -1,0 +1,4 @@
+@model Product
+@{var now=DateTime.UtcNow;}
+@if(Model.HasDiscount(now)){<del class="text-muted small">₪@Model.Price.ToString("N2")</del><span class="badge bg-danger">מבצע</span>}
+<strong class="price">₪@Model.CurrentPrice(now).ToString("N2")</strong>

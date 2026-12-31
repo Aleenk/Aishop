@@ -1,0 +1,3 @@
+@model List<Microsoft.AspNetCore.Identity.IdentityUser>
+@{ViewData["Title"]="לקוחות";var names=(Dictionary<string,string>)ViewBag.Names;}
+<partial name="_AdminNav"/><h1>משתמשים רשומים</h1><div class="table-responsive"><table class="table"><thead><tr><th>שם</th><th>דואר</th><th>הזמנות</th></tr></thead><tbody>@foreach(var u in Model){<tr><td>@(names.GetValueOrDefault(u.Id)??u.UserName)</td><td>@u.Email</td><td><a asp-action="Orders" asp-route-userId="@u.Id">היסטוריית הזמנות</a></td></tr>}</tbody></table></div>
