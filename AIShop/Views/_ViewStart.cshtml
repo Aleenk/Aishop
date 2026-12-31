@@ -1,0 +1,1 @@
+@{ Layout=string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(),"Admin",StringComparison.OrdinalIgnoreCase)?"_AdminLayout":"_Layout"; }
